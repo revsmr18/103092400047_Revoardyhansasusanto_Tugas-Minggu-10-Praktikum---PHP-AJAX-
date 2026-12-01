@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Sapa AJAX</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        input {
+            width: 95%;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            padding: 10px 25px;
+            background: #087bea;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            padding: 12px;
+            background: #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Sapa Menggunakan AJAX dan PHP</h2>
+
+    <p>Masukkan Nama Anda:</p>
+
+    <input type="text" id="nama" placeholder="Contoh: Alex">
+
+    <br>
+    <button onclick="kirimData()">Kirim</button>
+
+    <h3>Respon Server:</h3>
+    <div id="hasil">Menunggu input...</div>
+</div>
+
+<script>
+    function kirimData() {
+        let nama = document.getElementById("nama").value;
+
+        let xhr = new XMLHttpRequest();
+
+        xhr.open("POST", "server.php", true);
+        xhr.setRequestHeader(
+            "Content-type",
+            "application/x-www-form-urlencoded"
+        );
+
+        xhr.onload = function() {
+            document.getElementById("hasil").innerHTML =
+                xhr.responseText;
+        };
+
+        xhr.send("nama=" + encodeURIComponent(nama));
+    }
+</script>
+
+</body>
+</html>
